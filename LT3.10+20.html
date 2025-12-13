@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LT3</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .input {
+            width: 800px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .button {
+            display: flex;
+            gap: 10px;
+        }
+
+        .button>button {
+            background-color: rgb(54, 111, 233);
+            color: white;
+            border-radius: 5px;
+            border: none;
+            height: 25px;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="input">
+        <label>Họ và Tên khách hàng</label>
+        <input type="text" id="fullname">
+
+        <label>Số lượng sản phẩm moi</label>
+        <input type="number" id="quantity">
+
+        <label>Đơn giá sản phẩm</label>
+        <input type="number" id="price">
+
+        <label>Giảm giá (%)</label>
+        <input type="number" id="discount">
+
+        <div class="button">
+            <button onclick="tinhHoaDon()">Tính hóa đơn</button>
+            <button onclick="xemLog()">Xem console log</button>
+            <button onclick="xoaData()">Xóa dữ liệu</button>
+        </div>
+    </div>
+
+    <div class="chitiethoadon" id="result">
+    </div>
+
+    <script>
+        var soLanTinhHoaDon = 0;
+        let fullname, quantity, price, discount, total, discountAmount, finalAmount;
+
+        function tinhHoaDon() {
+            fullname = document.getElementById("fullname").value;
+            quantity = parseFloat(document.getElementById("quantity").value);
+            price = parseFloat(document.getElementById("price").value);
+            discount = parseFloat(document.getElementById("discount").value) / 100;
+
+            total = quantity * price;
+            discountAmount = total * discount;
+            finalAmount = total - discountAmount;
+
+            const resultDiv = document.getElementById("result");
+            resultDiv.innerHTML = `
+                <h3>Chi tiết hóa đơn</h3>
+                <p>Họ và Tên: ${fullname}</p>
+                <p>Số lượng sản phẩm: ${quantity}</p>
+                <p>Đơn giá sản phẩm: ${price.toFixed(2)}</p>
+                <p>Tổng tiền: ${total.toFixed(2)}</p>
+                <p>Giảm giá: ${discountAmount.toFixed(2)}</p>
+                <p><strong>Thành tiền: ${finalAmount.toFixed(2)}</strong></p>
+            `;
+            soLanTinhHoaDon++;
+            console.log(`Hóa đơn đã được tính ${soLanTinhHoaDon} lần.`);
+            console.log(`Hóa đơn đã được tính cho khách hàng: ${fullname}`);
+        }
+
+        function xemLog() {
+            alert("Mở f12 > tap console để xem")
+            console.log("Chi tiết hóa đơn:");
+            console.log("Họ và Tên:", fullname);
+            console.log("Số lượng sản phẩm:", quantity);
+            console.log("Đơn giá:", price);
+            console.log("Tổng tiền:", total.toFixed(2));
+            console.log("Giảm giá:", discountAmount.toFixed(2));
+            console.log("Thành tiền:", finalAmount.toFixed(2));
+        }
+
+        function xoaData() {
+            document.getElementById("fullname").value = "";
+            document.getElementById("quantity").value = "";
+            document.getElementById("price").value = "";
+            document.getElementById("discount").value = "";
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+
+</body>
+
+</html>
